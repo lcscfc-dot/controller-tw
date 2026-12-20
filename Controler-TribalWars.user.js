@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Controler - Tribal Wars
 // @namespace    https://controler.tw/
-// @version      4.6.2
+// @version      4.6.3
 // @updateURL    https://raw.githubusercontent.com/lcscfc-dot/controller-tw/main/Controler-TribalWars.user.js
 // @downloadURL  https://raw.githubusercontent.com/lcscfc-dot/controller-tw/main/Controler-TribalWars.user.js
 // @description  Utilitários para o Tribal Wars: torres, igreja, simulador, tag e mais
@@ -23,7 +23,7 @@
   window.__CONTROLER_TW__ = true;
 
   const GD = window.game_data;
-  const VERSION = '4.6.2';
+  const VERSION = '4.6.3';
 
   /* ======================================================================
    *  Utilitários
@@ -232,6 +232,8 @@
   .ctl-foot .sp{flex:1}
   .ctl-toast{position:fixed;left:50%;bottom:60px;transform:translate(-50%,20px);opacity:0;transition:.25s;z-index:100000;background:var(--c-main);color:#fff;border-radius:10px;padding:8px 14px;font:12px Verdana,Arial,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.4);max-width:80vw}
   .ctl-toast.show{opacity:1;transform:translate(-50%,0)}
+  .ctl-gdot{display:inline-block;box-sizing:border-box;width:13px;height:13px;border-radius:50%;margin-left:8px;vertical-align:middle;cursor:pointer;background:var(--c-main);border:2px solid rgba(255,255,255,.96);box-shadow:0 0 0 1px rgba(var(--rgb),.7),0 1px 3px rgba(0,0,0,.35)}
+  .ctl-gdot.off{background:#fff}
   .ctl-gbtn{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;margin-left:8px;padding:4px 11px;background:linear-gradient(var(--c-g1),var(--c-dark));color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.35);font:bold 12px Verdana,Arial,sans-serif;cursor:pointer;user-select:none;-webkit-user-select:none;text-shadow:none}
   .ctl-gbtn:hover{filter:brightness(1.15)}
   .ctl-gbtn svg{width:14px;height:14px}
@@ -1537,6 +1539,8 @@
   };
 
   // Mini mapa: o jogo desenha o mini mapa num canvas; calibramos pela caixa branca que mostra a área visível do mapa grande
+  // botão-bolinha ao lado do "Raio de torre": oculta/mostra os raios de igreja e torre sem mexer nas marcações
+  const RADHIDE = { on: !!LS.get('ctl_rad_hidden', false), toggle() { this.on = !this.on; LS.set('ctl_rad_hidden', this.on); } };
   const MINIGEO = {
     why: '', cache: null, t: 0,
     find() {
@@ -1695,16 +1699,17 @@
         this.fails = 0;
         const ctx = this.place();
         const mg0 = MINIGEO.get(g), mkey = mg0 ? [mg0.r.left, mg0.r.top, mg0.r.width, mg0.r.height, mg0.ox, mg0.oy, mg0.sx, mg0.sy].map(v => Math.round(v * 10)).join(',') : '';
-        const sig = [mkey, JSON.stringify(this.cfg.colors || {}), this.cfg.hidden ? 'H' : 'V', Math.round(g.ox), Math.round(g.oy), g.tw, g.th, Math.round(g.cr.left), Math.round(g.cr.top), Math.round(g.cr.width), Math.round(g.cr.height), g.clipTop, window.innerWidth, window.innerHeight, JSON.stringify(this.cfg.items)].join('|');
+        const sig = [mkey, JSON.stringify(this.cfg.colors || {}), (this.cfg.hidden || RADHIDE.on) ? 'H' : 'V', Math.round(g.ox), Math.round(g.oy), g.tw, g.th, Math.round(g.cr.left), Math.round(g.cr.top), Math.round(g.cr.width), Math.round(g.cr.height), g.clipTop, window.innerWidth, window.innerHeight, JSON.stringify(this.cfg.items)].join('|');
         if (!force && sig === this.sig) return;
         this.sig = sig;
         if (!mg0 && this.cfg.items.length && !MINIGEO.warned && MINIGEO.find()) { MINIGEO.warned = 1; toast('Raios: mini mapa não calibrado (' + MINIGEO.why + ').'); }
         ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
         ctx.save(); ctx.beginPath(); ctx.rect(g.cr.left, g.clipTop, g.cr.width, Math.max(0, g.cr.bottom - g.clipTop)); ctx.clip();
-        if (!this.cfg.hidden) this.paintItems(ctx, g);
+        const hid = this.cfg.hidden || RADHIDE.on;
+        if (!hid) this.paintItems(ctx, g);
         ctx.restore();
         const mg = MINIGEO.get(g);
-        if (mg && this.paintMini && !this.cfg.hidden) {
+        if (mg && this.paintMini && !hid) {
           ctx.save(); ctx.beginPath(); ctx.rect(mg.r.left, mg.r.top, mg.r.width, mg.r.height); ctx.clip();
           this.paintMini(ctx, mg); ctx.restore();
         }
@@ -2537,6 +2542,13 @@
       if (b.getAttribute('data-l') !== lab) { b.setAttribute('data-l', lab); b.innerHTML = t.ico + '<span>' + lab + '</span>'; }
       b.classList.toggle('act', !!t.isAct());
     });
+    // bolinha: oculta/mostra os raios de igreja e torre
+    let dot = h2.querySelector('.ctl-gdot');
+    if (!state.mods.igreja.on && !state.mods.torre.on) { if (dot) dot.remove(); return; }
+    if (!dot) dot = h('span', { class: 'ctl-gdot', onclick: () => { RADHIDE.toggle(); igreja.draw(true); torre.draw(true); syncTabs(); } });
+    dot.classList.toggle('off', RADHIDE.on);
+    dot.title = RADHIDE.on ? 'Raios ocultos — clique para mostrar os raios de igreja e torre' : 'Raios visíveis — clique para ocultar os raios de igreja e torre';
+    if (h2.lastElementChild !== dot) h2.appendChild(dot);
   }
   // o jogo pode refazer o título do mapa (troca de visão, recarga do mapa): recoloca os botões
   setInterval(() => { try { if (GD.screen === 'map') syncTabs(); } catch (e) { /* ignore */ } }, 700);
@@ -2587,7 +2599,7 @@
     cols.sort((a, b) => b.items.length - a.items.length || a.left - b.left);
     const col = cols[0].items.sort((a, b) => a.r.top - b.r.top);
     const last = col[col.length - 1], size = Math.min(34, Math.round(Math.min(last.r.width, last.r.height)));
-    return { left: last.r.left, w: last.r.width, top: last.r.bottom + 3, size, z: last.z, fixed: last.fixed };   // colado logo abaixo, como os nativos
+    return { left: last.r.left, w: last.r.width, top: last.r.bottom + 10, size, z: last.z, fixed: last.fixed };   // colado logo abaixo, como os nativos
   }
 
   const ctl = {
