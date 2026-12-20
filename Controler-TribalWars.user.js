@@ -1,11 +1,13 @@
 // ==UserScript==
 // @name         Controler - Tribal Wars
 // @namespace    https://controler.tw/
-// @version      4.5.0
+// @version      4.6.0
 // @updateURL    https://raw.githubusercontent.com/lcscfc-dot/controller-tw/main/Controler-TribalWars.user.js
 // @downloadURL  https://raw.githubusercontent.com/lcscfc-dot/controller-tw/main/Controler-TribalWars.user.js
 // @description  Painel "Controler": reservas da tribo, obter coordenadas, trocar visão, ODA/ODD, raios de igreja e torre, simulador avançado e etiquetador de comandos.
 // @author       Claude
+// @icon         data:image/png;base64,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
+// @icon64       data:image/png;base64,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
 // @match        https://*.tribalwars.com.br/game.php*
 // @match        https://*.tribalwars.com.pt/game.php*
 // @match        https://*.tribalwars.net/game.php*
@@ -21,7 +23,7 @@
   window.__CONTROLER_TW__ = true;
 
   const GD = window.game_data;
-  const VERSION = '4.5.0';
+  const VERSION = '4.6.0';
 
   /* ======================================================================
    *  Utilitários
@@ -417,6 +419,12 @@
   .sm-fpct input{width:42px;border:1px solid var(--c-t2);border-radius:7px;padding:2px 4px;text-align:center;font-size:12px;background:#fff}
   .ctl-isz{font-size:11px;color:var(--c-mute);display:inline-flex;align-items:center;gap:3px}
   .ctl-isz input{width:44px;border:1px solid var(--c-t2);border-radius:7px;padding:2px 4px;font-size:12px;background:#fff;text-align:center}
+  #ctl-upd{position:fixed;inset:0;z-index:2147483000;background:rgba(40,25,18,.45);display:flex;align-items:center;justify-content:center;font-family:Verdana,Arial,sans-serif}
+  .ctl-upd-card{width:340px;max-width:92vw;background:var(--c-b1);border-radius:14px;border:1px solid rgba(var(--rgb),.5);box-shadow:0 10px 36px rgba(0,0,0,.4);overflow:hidden}
+  .ctl-upd-h{background:linear-gradient(var(--c-g1),var(--c-dark));color:#fff;font-weight:700;font-size:14px;padding:10px 14px;display:flex;align-items:center;gap:8px}
+  .ctl-upd-h .ico svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2}
+  .ctl-upd-b{padding:12px 14px;font-size:12.5px;color:var(--c-ink)}.ctl-upd-b p{margin:0 0 8px}.ctl-upd-b .mut{color:var(--c-mute);font-size:11.5px}
+  .ctl-upd-f{display:flex;justify-content:flex-end;gap:8px;padding:0 14px 12px}
   .sm-bt{grid-column:1/-1;font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--c-mute);margin-top:2px}
   .sm-spin{width:14px;height:14px;border:2px solid var(--c-t2);border-top-color:var(--c-main);border-radius:50%;animation:smspin .7s linear infinite;display:inline-block}
   @keyframes smspin{to{transform:rotate(360deg)}}
@@ -2644,6 +2652,7 @@
       const foot = h('div', { class: 'ctl-foot' }, [
         h('button', { class: 'ctl-btn sm', disabled: allOn, onclick: () => this.setAll(true) }, 'Ativar todos'),
         h('button', { class: 'ctl-btn alt sm', disabled: MODS.every(m => !state.mods[m.id].on), onclick: () => this.setAll(false) }, 'Desativar todos'),
+        h('button', { class: 'ctl-btn alt sm', title: 'Verifica no GitHub se existe versão nova', onclick: () => upd.check(true) }, '⟳ Atualização'),
         h('span', { class: 'sp' }),
         h('label', { class: 'ctl-isz', title: 'Tamanho do ícone do Controler em pixels (0 = automático, igual ao nativo)' }, ['Ícone ', h('input', { type: 'number', min: 0, max: 60, value: state.iconSize || 0, onchange: e => { state.iconSize = Math.max(0, Math.min(60, +e.target.value || 0)); saveState(); this.anchorIcon(); } }), 'px']),
         h('select', { class: 'ctl-theme-sel', title: 'Cor do Controler', onchange: e => { state.theme = e.target.value; saveState(); applyTheme(); } }, Object.keys(THEMES).map(k => h('option', { value: k, selected: k === state.theme }, THEMES[k].n)))
@@ -2667,11 +2676,47 @@
     }
   };
 
-  if (window.__CTL_EXPOSE__) window.__CTL_TEST__ = { od, coords, res, visao, ctl, state, OD, UNITS, syncTabs, findQuestSlot, igreja, torre, sim, tags, simLocal, SIMN, popOf, PICK, MAPGEO, MINIGEO, extractJSON, WORLD };
+  // ---- Atualização automática: compara o @version do arquivo no GitHub com a versão instalada e avisa com um pop-up ----
+  const UPD_URL = 'https://raw.githubusercontent.com/lcscfc-dot/controller-tw/main/Controler-TribalWars.user.js';
+  const verCmp = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0 ? 1 : -1; } return 0; };
+  const upd = {
+    async latest() {
+      const r = await fetch(UPD_URL + '?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const m = /@version\s+([\d.]+)/.exec(await r.text());
+      if (!m) throw new Error('versão não encontrada');
+      return m[1];
+    },
+    popup(nv) {
+      if (document.getElementById('ctl-upd')) return;
+      const close = () => { const e = document.getElementById('ctl-upd'); if (e) e.remove(); };
+      const box = h('div', { id: 'ctl-upd' }, [h('div', { class: 'ctl-upd-card' }, [
+        h('div', { class: 'ctl-upd-h' }, [h('span', { class: 'ico', html: IC.shield || '' }), 'Atualização pendente']),
+        h('div', { class: 'ctl-upd-b' }, [
+          h('p', null, ['Há uma versão nova do Controler: ', h('b', null, 'v' + nv), ' (você está na v' + VERSION + ').']),
+          h('p', { class: 'mut' }, 'Clique em "Atualizar agora": o Tampermonkey abre a tela de instalação, é só confirmar e recarregar o jogo.')]),
+        h('div', { class: 'ctl-upd-f' }, [
+          h('button', { class: 'ctl-btn alt sm', onclick: () => { LS.set('ctl_upd', { t: Date.now(), snooze: Date.now() + 6 * 3600e3, v: nv }); close(); } }, 'Depois'),
+          h('button', { class: 'ctl-btn sm', onclick: () => { window.open(UPD_URL, '_blank'); close(); } }, 'Atualizar agora')])])]);
+      document.body.appendChild(box);
+    },
+    async check(manual) {
+      try {
+        const st = LS.get('ctl_upd', {}) || {};
+        if (!manual && st.t && Date.now() - st.t < 30 * 60e3 && !(st.v && verCmp(st.v, VERSION) > 0 && (!st.snooze || Date.now() > st.snooze))) return;
+        const nv = await this.latest();
+        const newer = verCmp(nv, VERSION) > 0;
+        if (newer && (manual || !st.snooze || Date.now() > st.snooze || st.v !== nv)) { LS.set('ctl_upd', { t: Date.now(), v: nv, snooze: manual ? 0 : (st.v === nv ? st.snooze : 0) }); this.popup(nv); }
+        else { LS.set('ctl_upd', { t: Date.now(), v: newer ? nv : '', snooze: st.snooze || 0 }); if (manual) toast(newer ? 'Atualização v' + nv + ' disponível.' : 'Você já está na versão mais recente (v' + VERSION + ').'); }
+      } catch (e) { if (manual) toast('Não consegui verificar atualização (' + e.message + ').'); }
+    }
+  };
+
+  if (window.__CTL_EXPOSE__) window.__CTL_TEST__ = { upd, verCmp, od, coords, res, visao, ctl, state, OD, UNITS, syncTabs, findQuestSlot, igreja, torre, sim, tags, simLocal, SIMN, popOf, PICK, MAPGEO, MINIGEO, extractJSON, WORLD };
 
   function boot() {
     if (!document.body) return setTimeout(boot, 100);
-    try { ctl.init(); console.log('[Controler] v' + VERSION + ' carregado'); } catch (e) { console.error('[Controler] falha ao iniciar', e); }
+    try { ctl.init(); console.log('[Controler] v' + VERSION + ' carregado'); setTimeout(() => upd.check(false), 3000); } catch (e) { console.error('[Controler] falha ao iniciar', e); }
   }
   boot();
 })();
