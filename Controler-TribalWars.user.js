@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Controler - Tribal Wars
 // @namespace    https://controler.tw/
-// @version      4.6.0
+// @version      4.6.1
 // @updateURL    https://raw.githubusercontent.com/lcscfc-dot/controller-tw/main/Controler-TribalWars.user.js
 // @downloadURL  https://raw.githubusercontent.com/lcscfc-dot/controller-tw/main/Controler-TribalWars.user.js
 // @description  Painel "Controler": reservas da tribo, obter coordenadas, trocar visão, ODA/ODD, raios de igreja e torre, simulador avançado e etiquetador de comandos.
@@ -23,7 +23,7 @@
   window.__CONTROLER_TW__ = true;
 
   const GD = window.game_data;
-  const VERSION = '4.6.0';
+  const VERSION = '4.6.1';
 
   /* ======================================================================
    *  Utilitários
